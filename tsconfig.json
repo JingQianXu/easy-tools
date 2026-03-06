@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
-    "types": [],
-    "module": "esnext",
-    "target": "esnext",
+    "module": "ESNext",
+    "target": "ESNext",
     "outDir": "./dist",
     "rootDir": "./src",
     "declarationDir": "./dist/types",
+    "moduleResolution": "Bundler",
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
@@ -21,13 +21,29 @@
     // "noPropertyAccessFromIndexSignature": true,
     // Recommended Options
     "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
+    "jsx": "preserve",
+    "verbatimModuleSyntax": false,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "include": ["src"],
-    "exclude": ["node_modules", "dist"]
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "include": [
+      "src/**/*.ts",
+      "src/**/*.d.ts"
+    ],
+    "exclude": [
+      "dist",
+      "node_modules"
+    ]
   }
 }
